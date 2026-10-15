@@ -407,6 +407,13 @@ export const APP_HTML = `<!DOCTYPE html>
       100% { transform: scale(1.08); filter: brightness(1.15); }
     }
 
+    .cell.long-pressing {
+      transform: scale(0.88) !important;
+      background: #FEE2E2 !important;
+      box-shadow: 0 0 0 3px #EF4444, inset 0 0 10px rgba(239, 68, 68, 0.25) !important;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.45s ease;
+    }
+
     .cell.conflict {
       background: #FECACA !important;
       color: #DC2626 !important;
@@ -1022,6 +1029,7 @@ export const APP_HTML = `<!DOCTYPE html>
         <p style="margin-top:6px;">2️⃣ <b>竖排站成队</b>：每一竖排里，每个好朋友也只能出现一次！</p>
         <p style="margin-top:6px;">3️⃣ <b>四方小院子</b>：每一个粗线框住的彩色小院子里，所有好朋友都要到齐，不能重复哦！</p>
         <p style="margin-top:6px;">💡 <b>小技巧</b>：想不出时，点击【提个醒】，猫头鹰博士会来帮你！</p>
+        <p style="margin-top:6px;">🧹 <b>魔法长按</b>：长按已经填好的格子，可以直接快速消除它哦！</p>
       </div>
       <div class="modal-actions">
         <button class="btn-primary" id="close-rules-btn">我懂啦，去玩！✨</button>
@@ -1897,8 +1905,98 @@ export const APP_HTML = `<!DOCTYPE html>
               }
             }
 
-            // Click cell
-            cell.addEventListener('click', () => {
+            // Long Press to Erase and Click to Select
+            let longPressTimer = null;
+            let startX = 0;
+            let startY = 0;
+            let isLongPressTriggered = false;
+
+            const startPress = (clientX, clientY) => {
+              isLongPressTriggered = false;
+              startX = clientX;
+              startY = clientY;
+              clearTimeout(longPressTimer);
+
+              const noteKey = r + ',' + c;
+              const hasContent = (this.board[r][c] !== 0 || (this.notes[noteKey] && this.notes[noteKey].size > 0));
+
+              if (hasContent && !this.initial[r][c]) {
+                cell.classList.add('long-pressing');
+              }
+
+              longPressTimer = setTimeout(() => {
+                cancelPress();
+                isLongPressTriggered = true;
+                if (navigator.vibrate) {
+                  try { navigator.vibrate(60); } catch(e) {}
+                }
+                this.eraseCell(r, c, true);
+              }, 480);
+            };
+
+            const cancelPress = () => {
+              clearTimeout(longPressTimer);
+              cell.classList.remove('long-pressing');
+            };
+
+            // Touch support for tablets / phones
+            cell.addEventListener('touchstart', (e) => {
+              if (e.touches && e.touches.length === 1) {
+                startPress(e.touches[0].clientX, e.touches[0].clientY);
+              }
+            }, { passive: true });
+
+            cell.addEventListener('touchmove', (e) => {
+              if (e.touches && e.touches.length === 1) {
+                const dx = e.touches[0].clientX - startX;
+                const dy = e.touches[0].clientY - startY;
+                if (Math.hypot(dx, dy) > 10) {
+                  cancelPress();
+                }
+              }
+            }, { passive: true });
+
+            cell.addEventListener('touchend', (e) => {
+              cancelPress();
+              if (isLongPressTriggered) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+            });
+
+            cell.addEventListener('touchcancel', () => {
+              cancelPress();
+            });
+
+            // Mouse support for desktop
+            cell.addEventListener('mousedown', (e) => {
+              if (e.button === 0) {
+                startPress(e.clientX, e.clientY);
+              }
+            });
+
+            cell.addEventListener('mousemove', (e) => {
+              const dx = e.clientX - startX;
+              const dy = e.clientY - startY;
+              if (Math.hypot(dx, dy) > 8) {
+                cancelPress();
+              }
+            });
+
+            cell.addEventListener('mouseup', () => {
+              cancelPress();
+            });
+
+            cell.addEventListener('mouseleave', () => {
+              cancelPress();
+            });
+
+            // Click cell (only if not triggered by long press)
+            cell.addEventListener('click', (e) => {
+              if (isLongPressTriggered) {
+                isLongPressTriggered = false;
+                return;
+              }
               this.selectCell(r, c);
             });
 
@@ -2038,28 +2136,43 @@ export const APP_HTML = `<!DOCTYPE html>
       eraseSelected() {
         if (!this.selectedCell) return;
         const [r, c] = this.selectedCell;
+        this.eraseCell(r, c, false);
+      }
+
+      eraseCell(r, c, isLongPress = false) {
         if (this.initial[r][c]) {
           sound.playConflict();
           this.showToast('这是题目给出的格子，不能擦掉哦~');
-          return;
+          return false;
         }
 
-        if (this.board[r][c] !== 0 || (this.notes[r + ',' + c] && this.notes[r + ',' + c].size > 0)) {
+        const noteKey = r + ',' + c;
+        const hasVal = this.board[r][c] !== 0;
+        const hasNotes = this.notes[noteKey] && this.notes[noteKey].size > 0;
+
+        if (hasVal || hasNotes) {
           this.history.push({
             type: 'erase',
             row: r,
             col: c,
             prevVal: this.board[r][c],
             newVal: 0,
-            prevNotes: this.notes[r + ',' + c] ? new Set(this.notes[r + ',' + c]) : null
+            prevNotes: this.notes[noteKey] ? new Set(this.notes[noteKey]) : null
           });
 
           this.board[r][c] = 0;
-          delete this.notes[r + ',' + c];
+          delete this.notes[noteKey];
           sound.playErase();
+          this.selectedCell = [r, c];
           this.renderBoard();
           this.renderKeypad();
+          if (isLongPress) {
+            this.showToast('长按已消除 ✨', '🧹');
+            sound.speak('已清除');
+          }
+          return true;
         }
+        return false;
       }
 
       undo() {
