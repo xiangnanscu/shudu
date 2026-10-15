@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shudu",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "routes": [
+    {
+      "pattern": "shudu.toreal.site",
+      "custom_domain": true
+    }
+  ]
+}

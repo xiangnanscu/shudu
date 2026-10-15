@@ -1,0 +1,14 @@
+{
+  "name": "shudu",
+  "version": "1.0.0",
+  "description": "Kids Sudoku SPA on Cloudflare Workers",
+  "main": "src/index.ts",
+  "scripts": {
+    "deploy": "NODE_OPTIONS='--dns-result-order=ipv4first' wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "typescript": "^5.7.3",
+    "wrangler": "^4.107.0"
+  }
+}
