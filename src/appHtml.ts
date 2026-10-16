@@ -5,7 +5,7 @@ export const APP_HTML = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>🌟 童趣数独乐园 - 儿童启蒙数独</title>
-  <meta name="description" content="专为儿童设计的趣味数独单页游戏，从4宫格开始，包含水果、萌宠、数字三种趣味认知模式，智能启发式提示与正向奖励！">
+  <meta name="description" content="专为儿童设计的趣味数独单页游戏，从4宫格启蒙开始，炫彩数字模式，智能启发式提示与正向奖励！">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧩</text></svg>">
   <style>
     :root {
@@ -137,11 +137,12 @@ export const APP_HTML = `<!DOCTYPE html>
       filter: grayscale(1);
     }
 
-    /* Level & Theme Selectors */
+    /* Level Selector */
     .selection-panel {
       width: 100%;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       gap: 5px;
       background: var(--card-bg);
       padding: 6px 10px;
@@ -347,6 +348,9 @@ export const APP_HTML = `<!DOCTYPE html>
       position: relative;
       transition: background-color 0.15s ease, transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
       box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.05);
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     .sudoku-board[data-size="6"] .cell {
@@ -405,13 +409,6 @@ export const APP_HTML = `<!DOCTYPE html>
     @keyframes hint-glow {
       0% { transform: scale(1); filter: brightness(1); }
       100% { transform: scale(1.08); filter: brightness(1.15); }
-    }
-
-    .cell.long-pressing {
-      transform: scale(0.88) !important;
-      background: #FEE2E2 !important;
-      box-shadow: 0 0 0 3px #EF4444, inset 0 0 10px rgba(239, 68, 68, 0.25) !important;
-      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.45s ease;
     }
 
     .cell.conflict {
@@ -492,10 +489,10 @@ export const APP_HTML = `<!DOCTYPE html>
       color: #64748B;
     }
 
-    /* Action Tools Bar (Hint, Notes, Erase, Undo) */
+    /* Action Tools Bar (Hint, Notes, Erase, Undo) - 暂时隐藏 */
     .action-tools {
+      display: none !important;
       width: 100%;
-      display: flex;
       justify-content: space-around;
       gap: 6px;
       margin: 2px 0;
@@ -649,6 +646,32 @@ export const APP_HTML = `<!DOCTYPE html>
 
     .key-btn.completed .key-badge {
       background: #10B981;
+    }
+
+    /* Erase button below keypad */
+    .erase-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #94A3B8;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .erase-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 0 #94A3B8;
+    }
+
+    .erase-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #94A3B8;
     }
 
     /* Colorful Numbers Style */
@@ -840,6 +863,370 @@ export const APP_HTML = `<!DOCTYPE html>
         padding: 4px;
       }
     }
+
+    /* =========================================================
+       PARENT DASHBOARD & GATE STYLES (WeChat Mini-Program Style)
+       ========================================================= */
+    .parent-modal-card {
+      max-width: 480px;
+      width: 100%;
+      max-height: 88vh;
+      padding: 16px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 4px solid #BFDBFE;
+      text-align: left;
+    }
+
+    .parent-dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #F1F5F9;
+      margin-bottom: 6px;
+    }
+
+    .dash-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dash-header-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .dash-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #1E293B;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .dash-subtitle {
+      font-size: 0.72rem;
+      color: #64748B;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .time-range-bar {
+      display: flex;
+      background: #F1F5F9;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+      width: 100%;
+      margin: 6px 0 10px;
+    }
+
+    .range-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 5px 0;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: #64748B;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .range-btn.active {
+      background: #FFFFFF;
+      color: #1E293B;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .parent-dash-body {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 2px;
+      width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-card {
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid transparent;
+      text-align: left;
+    }
+
+    .kpi-blue   { background: #EFF6FF; border-color: #DBEAFE; }
+    .kpi-green  { background: #ECFDF5; border-color: #A7F3D0; }
+    .kpi-amber  { background: #FFFBEB; border-color: #FDE68A; }
+    .kpi-purple { background: #F5F3FF; border-color: #DDD6FE; }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .kpi-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #DBEAFE;
+      color: #1D4ED8;
+    }
+
+    .kpi-badge.green-badge  { background: #D1FAE5; color: #047857; }
+    .kpi-badge.amber-badge  { background: #FEF3C7; color: #B45309; }
+    .kpi-badge.purple-badge { background: #EDE9FE; color: #6D28D9; }
+
+    .kpi-value-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      margin: 1px 0;
+    }
+
+    .kpi-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #0F172A;
+      line-height: 1.1;
+    }
+
+    .kpi-unit {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748B;
+    }
+
+    .kpi-subtext {
+      font-size: 0.68rem;
+      color: #64748B;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dash-section {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+    }
+
+    .section-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #1E293B;
+    }
+
+    .section-sub-tag {
+      font-size: 0.7rem;
+      color: #94A3B8;
+    }
+
+    .chart-metric-toggle {
+      display: flex;
+      background: #F1F5F9;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .metric-btn {
+      border: none;
+      background: transparent;
+      padding: 2px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      border-radius: 4px;
+      color: #64748B;
+      cursor: pointer;
+    }
+
+    .metric-btn.active {
+      background: #FFFFFF;
+      color: #1E293B;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .chart-box {
+      width: 100%;
+      min-height: 125px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chart-interactive-tip {
+      font-size: 0.7rem;
+      color: #64748B;
+      text-align: center;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
+    .recent-records-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+
+    .record-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F8FAFC;
+      border: 1px solid #F1F5F9;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.75rem;
+    }
+
+    .record-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .record-size-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+
+    .tag-size-4 { background: #FEF3C7; color: #B45309; }
+    .tag-size-6 { background: #EFF6FF; color: #1D4ED8; }
+    .tag-size-9 { background: #FDF2F8; color: #BE185D; }
+
+    .record-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .record-time-meta {
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .record-stat-meta {
+      font-size: 0.65rem;
+      color: #64748B;
+    }
+
+    .record-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .record-status-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .status-completed { background: #DCFCE7; color: #15803D; }
+    .status-incomplete { background: #F1F5F9; color: #64748B; }
+
+    .empty-records-box {
+      text-align: center;
+      padding: 14px 0;
+      color: #94A3B8;
+      font-size: 0.75rem;
+    }
+
+    .parent-dash-footer {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      padding-top: 8px;
+      border-top: 1px solid #F1F5F9;
+      margin-top: 4px;
+    }
+
+    .btn-dash-action {
+      flex: 1;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .btn-dash-action:hover {
+      background: #F1F5F9;
+    }
+
+    .btn-dash-danger {
+      color: #EF4444;
+      border-color: #FECACA;
+      background: #FEF2F2;
+      flex: 0 0 auto;
+      padding: 8px 10px;
+    }
+
+    .btn-dash-danger:hover {
+      background: #FEE2E2;
+    }
+
+    .gate-opt-btn {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px 6px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1E293B;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .gate-opt-btn:active {
+      transform: scale(0.95);
+      background: #E2E8F0;
+    }
   </style>
 </head>
 <body>
@@ -856,14 +1243,15 @@ export const APP_HTML = `<!DOCTYPE html>
         <button id="btn-sound" class="icon-btn" title="开关音效">🔊</button>
         <button id="btn-voice" class="icon-btn" title="语音朗读">🗣️</button>
         <button id="btn-trophy" class="icon-btn" title="我的成就">🏆</button>
+        <button id="btn-parent-stats" class="icon-btn" title="家长学情看板">📊</button>
         <button id="btn-rules" class="icon-btn" title="怎么玩？">❓</button>
       </div>
     </header>
 
-    <!-- Selection Panel (Size & Theme) -->
+    <!-- Selection Panel (Size) -->
     <div class="selection-panel">
       <!-- Grid Size Selector (From 4x4) -->
-      <div class="selector-row">
+      <div class="selector-row" style="width: 100%;">
         <div class="selector-label">
           <span>📐 宫格选择:</span>
         </div>
@@ -871,18 +1259,6 @@ export const APP_HTML = `<!DOCTYPE html>
           <button class="seg-btn active" data-size="4">4 宫格 (启蒙)</button>
           <button class="seg-btn" data-size="6">6 宫格 (进阶)</button>
           <button class="seg-btn" data-size="9">9 宫格 (挑战)</button>
-        </div>
-      </div>
-
-      <!-- Theme Cognitive Mode -->
-      <div class="selector-row">
-        <div class="selector-label">
-          <span>🎨 认知主题:</span>
-        </div>
-        <div class="segmented-group" id="theme-selector">
-          <button class="seg-btn active" data-theme="fruits">🍎 水果乐园</button>
-          <button class="seg-btn" data-theme="animals">🐶 萌宠动物</button>
-          <button class="seg-btn" data-theme="numbers">🔢 炫彩数字</button>
         </div>
       </div>
     </div>
@@ -904,12 +1280,12 @@ export const APP_HTML = `<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- Owl Guide Banner / Smart Hint Prompt -->
+    <!-- Owl Guide Banner / Smart Hint Prompt (4宫格专属) -->
     <div class="guide-banner" id="guide-banner" title="点击获取猫头鹰博士的启发提示">
       <div class="guide-avatar">🦉</div>
       <div class="guide-text-wrap">
         <div class="guide-title" id="guide-title">猫头鹰博士小课堂</div>
-        <div class="guide-desc" id="guide-desc">每一横排、竖排和彩色四方格里，每个好朋友只能出现一次哦！</div>
+        <div class="guide-desc" id="guide-desc">每一横排、竖排和彩色四方格里，每个数字只能出现一次哦！</div>
       </div>
       <button class="guide-btn-action" id="guide-action-btn">💡 提个醒</button>
     </div>
@@ -921,8 +1297,8 @@ export const APP_HTML = `<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- Action Tools -->
-    <div class="action-tools">
+    <!-- Action Tools (暂时隐藏) -->
+    <div class="action-tools" style="display: none;">
       <button class="tool-btn highlight-hint" id="btn-hint" title="猫头鹰博士启发提示">
         <span class="btn-icon">💡</span>
         <span class="btn-text">提个醒</span>
@@ -950,6 +1326,7 @@ export const APP_HTML = `<!DOCTYPE html>
       <div class="keypad" id="keypad" data-size="4">
         <!-- Keys generated by JS -->
       </div>
+      <button class="erase-btn" id="btn-erase-main" title="擦除选中的格子">🧹 擦掉这个格子</button>
     </div>
   </div>
 
@@ -960,7 +1337,7 @@ export const APP_HTML = `<!DOCTYPE html>
       <div class="modal-icon-badge">🦉</div>
       <div class="modal-title" id="hint-modal-title">发现一条小线索！</div>
       <div class="modal-desc" id="hint-modal-desc">
-        仔细看横向的第 1 排，只剩最后 1 个空位啦！这一排唯独缺少【草莓】，快把它填上吧！
+        仔细看横向的第 1 排，只剩最后 1 个空位啦！这一排唯独缺少【数字 3】，快把它填上吧！
       </div>
       <div class="modal-actions">
         <button class="btn-secondary" id="hint-modal-self">我自己填 🧠</button>
@@ -1002,8 +1379,8 @@ export const APP_HTML = `<!DOCTYPE html>
             <div style="font-size:0.75rem;font-weight:700;margin-top:4px;">启蒙萌新</div>
           </div>
           <div style="background:#EFF6FF;padding:10px 4px;border-radius:10px;border:1px solid #DBEAFE;">
-            <div style="font-size:1.6rem;">🍎</div>
-            <div style="font-size:0.75rem;font-weight:700;margin-top:4px;">水果大师</div>
+            <div style="font-size:1.6rem;">🔢</div>
+            <div style="font-size:0.75rem;font-weight:700;margin-top:4px;">数字达人</div>
           </div>
           <div style="background:#FDF2F8;padding:10px 4px;border-radius:10px;border:1px solid #FCE7F3;">
             <div style="font-size:1.6rem;">👑</div>
@@ -1025,14 +1402,145 @@ export const APP_HTML = `<!DOCTYPE html>
       <div class="modal-title">数独小秘密</div>
       <div class="modal-desc" style="text-align:left;font-size:0.9rem;line-height:1.6;">
         <p>👋 嗨！欢迎来到数独乐园，规则非常简单有趣：</p>
-        <p style="margin-top:6px;">1️⃣ <b>横排排排坐</b>：每一横排里，每个好朋友（水果/小动物/数字）只能出现一次！</p>
-        <p style="margin-top:6px;">2️⃣ <b>竖排站成队</b>：每一竖排里，每个好朋友也只能出现一次！</p>
-        <p style="margin-top:6px;">3️⃣ <b>四方小院子</b>：每一个粗线框住的彩色小院子里，所有好朋友都要到齐，不能重复哦！</p>
-        <p style="margin-top:6px;">💡 <b>小技巧</b>：想不出时，点击【提个醒】，猫头鹰博士会来帮你！</p>
-        <p style="margin-top:6px;">🧹 <b>魔法长按</b>：长按已经填好的格子，可以直接快速消除它哦！</p>
+        <p style="margin-top:6px;">1️⃣ <b>横排排排坐</b>：每一横排里，每个数字只能出现一次！</p>
+        <p style="margin-top:6px;">2️⃣ <b>竖排站成队</b>：每一竖排里，每个数字也只能出现一次！</p>
+        <p style="margin-top:6px;">3️⃣ <b>四方小院子</b>：每一个粗线框住的彩色小院子里，所有数字都要到齐，不能重复哦！</p>
+        <p style="margin-top:6px;">💡 <b>小技巧</b>：在4宫格想不出时，点击【提个醒】，猫头鹰博士会来帮你！</p>
+        <p style="margin-top:6px;">🧹 <b>擦除小妙招</b>：先点一下要擦掉的格子，再点下面的【🧹 擦掉这个格子】就可以清空它哦！</p>
       </div>
       <div class="modal-actions">
         <button class="btn-primary" id="close-rules-btn">我懂啦，去玩！✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parental Gate Modal (防幼儿误触验证) -->
+  <div class="modal-overlay" id="parent-gate-modal">
+    <div class="modal-card" style="max-width: 350px; border-color: #BFDBFE;">
+      <button class="modal-close-btn" id="close-parent-gate-modal">×</button>
+      <div class="modal-icon-badge">🔒</div>
+      <div class="modal-title" style="font-size: 1.25rem;">家长身份验证</div>
+      <div class="modal-desc" style="margin-bottom: 12px; font-size: 0.9rem;">
+        为了防止小朋友误入，请点击正确答案：
+        <div id="gate-question-text" style="font-size: 1.5rem; font-weight: 800; color: #1E293B; margin: 12px 0; background: #F8FAFC; padding: 10px; border-radius: 12px; border: 2px dashed #93C5FD; letter-spacing: 2px;">--</div>
+      </div>
+      <div class="gate-options-grid" id="gate-options-container" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%;">
+        <!-- Dynamic options -->
+      </div>
+      <div id="gate-error-hint" style="font-size: 0.8rem; color: #EF4444; font-weight: 700; margin-top: 10px; min-height: 18px;"></div>
+    </div>
+  </div>
+
+  <!-- Parent Dashboard Modal (家长学情统计看板) -->
+  <div class="modal-overlay" id="parent-stats-modal">
+    <div class="modal-card parent-modal-card">
+      <button class="modal-close-btn" id="close-parent-stats-modal">×</button>
+      <div class="parent-dash-header">
+        <div class="dash-title-wrap">
+          <span class="dash-header-icon">📊</span>
+          <div class="dash-header-text">
+            <h3 class="dash-title">宝贝学情统计看板</h3>
+            <span class="dash-subtitle">多维数据追踪 · 见证专注与逻辑进阶</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Time Range Bar -->
+      <div class="time-range-bar" id="stats-range-bar">
+        <button class="range-btn active" data-range="today">今日</button>
+        <button class="range-btn" data-range="7days">近 7 天</button>
+        <button class="range-btn" data-range="30days">近 30 天</button>
+        <button class="range-btn" data-range="all">全部</button>
+      </div>
+
+      <!-- Dashboard Scrollable Body -->
+      <div class="parent-dash-body">
+        <!-- 4 KPI Cards (2x2 Grid) -->
+        <div class="kpi-grid">
+          <!-- Card 1: Completed Puzzles -->
+          <div class="kpi-card kpi-blue">
+            <div class="kpi-top">
+              <span class="kpi-label">🧩 完成题数</span>
+              <span class="kpi-badge" id="kpi-completed-tag">通关</span>
+            </div>
+            <div class="kpi-value-wrap">
+              <span class="kpi-num" id="kpi-completed-count">0</span>
+              <span class="kpi-unit">道</span>
+            </div>
+            <div class="kpi-subtext" id="kpi-size-breakdown">4宫: 0 | 6宫: 0 | 9宫: 0</div>
+          </div>
+
+          <!-- Card 2: Accuracy Rate -->
+          <div class="kpi-card kpi-green">
+            <div class="kpi-top">
+              <span class="kpi-label">🎯 填数正确率</span>
+              <span class="kpi-badge green-badge">准确率</span>
+            </div>
+            <div class="kpi-value-wrap">
+              <span class="kpi-num" id="kpi-accuracy-rate">100</span>
+              <span class="kpi-unit">%</span>
+            </div>
+            <div class="kpi-subtext" id="kpi-accuracy-sub">有效落子 0 次 · 纠错 0 次</div>
+          </div>
+
+          <!-- Card 3: Study Duration -->
+          <div class="kpi-card kpi-amber">
+            <div class="kpi-top">
+              <span class="kpi-label">⏱️ 专注练习</span>
+              <span class="kpi-badge amber-badge">时长</span>
+            </div>
+            <div class="kpi-value-wrap">
+              <span class="kpi-num" id="kpi-total-minutes">0</span>
+              <span class="kpi-unit">分钟</span>
+            </div>
+            <div class="kpi-subtext" id="kpi-avg-duration">平均每题 0 秒</div>
+          </div>
+
+          <!-- Card 4: Independence Index -->
+          <div class="kpi-card kpi-purple">
+            <div class="kpi-top">
+              <span class="kpi-label">🦉 独立思考指数</span>
+              <span class="kpi-badge purple-badge">自主</span>
+            </div>
+            <div class="kpi-value-wrap">
+              <span class="kpi-num" id="kpi-independence-rate">100</span>
+              <span class="kpi-unit">%</span>
+            </div>
+            <div class="kpi-subtext" id="kpi-hints-sub">自主通关 0 局 · 提示 0 次</div>
+          </div>
+        </div>
+
+        <!-- Trend Chart Section -->
+        <div class="dash-section">
+          <div class="section-title-bar">
+            <span class="section-title">📈 练习趋势分析</span>
+            <div class="chart-metric-toggle" id="chart-metric-toggle">
+              <button class="metric-btn active" data-metric="count">题数 🧩</button>
+              <button class="metric-btn" data-metric="time">时长 ⏱️</button>
+            </div>
+          </div>
+          <div class="chart-box" id="chart-svg-container">
+            <!-- Dynamic SVG injected here -->
+          </div>
+          <div class="chart-interactive-tip" id="chart-touch-tip">💡 触摸或点击柱子查看当天详细学情</div>
+        </div>
+
+        <!-- Recent Records Section -->
+        <div class="dash-section">
+          <div class="section-title-bar">
+            <span class="section-title">📋 最近练习明细</span>
+            <span class="section-sub-tag" id="recent-records-count">最近流水</span>
+          </div>
+          <div class="recent-records-list" id="recent-records-list">
+            <!-- Dynamic records list -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="parent-dash-footer">
+        <button class="btn-dash-action" id="btn-copy-report">📋 复制学情简报</button>
+        <button class="btn-dash-action btn-dash-danger" id="btn-clear-history">🗑️ 清空历史</button>
       </div>
     </div>
   </div>
@@ -1280,52 +1788,18 @@ export const APP_HTML = `<!DOCTYPE html>
     }
 
     /* =========================================================
-       3. THEMES DEFINITION (Fruits, Animals, Numbers)
+       3. NUMBERS DEFINITION (Pure Numbers Mode)
        ========================================================= */
-    const THEMES = {
-      fruits: {
-        id: 'fruits',
-        name: '🍎 水果乐园',
-        symbols: {
-          1: '🍎', 2: '🍌', 3: '🍓', 4: '🍇',
-          5: '🍊', 6: '🍉', 7: '🍍', 8: '🍒', 9: '🥝'
-        },
-        names: {
-          1: '苹果', 2: '香蕉', 3: '草莓', 4: '葡萄',
-          5: '橙子', 6: '西瓜', 7: '菠萝', 8: '樱桃', 9: '奇异果'
-        }
-      },
-      animals: {
-        id: 'animals',
-        name: '🐶 萌宠动物',
-        symbols: {
-          1: '🐶', 2: '🐱', 3: '🐰', 4: '🐼',
-          5: '🦁', 6: '🐸', 7: '🦊', 8: '🐵', 9: '🦄'
-        },
-        names: {
-          1: '小狗', 2: '小猫', 3: '小兔', 4: '熊猫',
-          5: '狮子', 6: '青蛙', 7: '狐狸', 8: '小猴', 9: '独角兽'
-        }
-      },
-      numbers: {
-        id: 'numbers',
-        name: '🔢 炫彩数字',
-        symbols: {
-          1: '1', 2: '2', 3: '3', 4: '4',
-          5: '5', 6: '6', 7: '7', 8: '8', 9: '9'
-        },
-        names: {
-          1: '数字 1', 2: '数字 2', 3: '数字 3', 4: '数字 4',
-          5: '数字 5', 6: '数字 6', 7: '数字 7', 8: '数字 8', 9: '数字 9'
-        }
-      }
+    const NUMBERS = {
+      1: '1', 2: '2', 3: '3', 4: '4',
+      5: '5', 6: '6', 7: '7', 8: '8', 9: '9'
     };
 
     /* =========================================================
-       4. SMART HINT FOR KIDS
+       4. SMART HINT FOR KIDS (4-Grid Exclusive)
        ========================================================= */
     class HintService {
-      static findHint(board, solution, initial, size, theme) {
+      static findHint(board, solution, initial, size) {
         const { boxRows, boxCols } = CONFIGS[size];
 
         // 1. Check for player mistakes/conflicts
@@ -1352,8 +1826,6 @@ export const APP_HTML = `<!DOCTYPE html>
               }
 
               if (conflict || val !== solution[r][c]) {
-                const sym = theme.symbols[val];
-                const symName = theme.names[val];
                 return {
                   row: r,
                   col: c,
@@ -1361,7 +1833,7 @@ export const APP_HTML = `<!DOCTYPE html>
                   highlightCells: [[r, c]],
                   type: 'conflict',
                   title: '发现一个小别扭！',
-                  desc: '第 ' + (r + 1) + ' 行第 ' + (c + 1) + ' 列的【' + sym + ' ' + symName + '】好像与其他位置冲突了，可以用橡皮擦擦掉试试看~'
+                  desc: '第 ' + (r + 1) + ' 行第 ' + (c + 1) + ' 列的【数字 ' + val + '】好像与其他位置冲突了，点一下这个格子，再按【🧹 擦掉】清掉它试试看~'
                 };
               }
             }
@@ -1377,8 +1849,6 @@ export const APP_HTML = `<!DOCTYPE html>
           if (blanks.length === 1) {
             const c = blanks[0];
             const val = solution[r][c];
-            const sym = theme.symbols[val];
-            const symName = theme.names[val];
             const rowCells = Array.from({ length: size }, (_, i) => [r, i]);
             return {
               row: r,
@@ -1386,8 +1856,8 @@ export const APP_HTML = `<!DOCTYPE html>
               value: val,
               highlightCells: rowCells,
               type: 'row_single',
-              title: '横排还缺 1 个好朋友！',
-              desc: '看第 ' + (r + 1) + ' 横排，只差最后 1 个空位啦！伙伴们都到了，唯独缺少【' + sym + ' ' + symName + '】哦！'
+              title: '横排还缺 1 个数字！',
+              desc: '看第 ' + (r + 1) + ' 横排，只差最后 1 个空位啦！伙伴们都到了，唯独缺少【数字 ' + val + '】哦！'
             };
           }
         }
@@ -1401,8 +1871,6 @@ export const APP_HTML = `<!DOCTYPE html>
           if (blanks.length === 1) {
             const r = blanks[0];
             const val = solution[r][c];
-            const sym = theme.symbols[val];
-            const symName = theme.names[val];
             const colCells = Array.from({ length: size }, (_, i) => [i, c]);
             return {
               row: r,
@@ -1411,7 +1879,7 @@ export const APP_HTML = `<!DOCTYPE html>
               highlightCells: colCells,
               type: 'col_single',
               title: '竖排还差 1 个空位！',
-              desc: '看第 ' + (c + 1) + ' 竖排，大家都排好队了，只差【' + sym + ' ' + symName + '】还没归位！'
+              desc: '看第 ' + (c + 1) + ' 竖排，大家都排好队了，只差【数字 ' + val + '】还没归位！'
             };
           }
         }
@@ -1437,8 +1905,6 @@ export const APP_HTML = `<!DOCTYPE html>
           if (blanks.length === 1) {
             const [r, c] = blanks[0];
             const val = solution[r][c];
-            const sym = theme.symbols[val];
-            const symName = theme.names[val];
             return {
               row: r,
               col: c,
@@ -1446,7 +1912,7 @@ export const APP_HTML = `<!DOCTYPE html>
               highlightCells: boxCells,
               type: 'box_single',
               title: '四方小院子差最后 1 位！',
-              desc: '看这个彩色小院子里，只剩下一个空座位了，刚好能放下【' + sym + ' ' + symName + '】！'
+              desc: '看这个彩色小院子里，只剩下一个空座位了，刚好能放下【数字 ' + val + '】！'
             };
           }
         }
@@ -1463,8 +1929,6 @@ export const APP_HTML = `<!DOCTYPE html>
               }
               if (candidates.length === 1) {
                 const val = candidates[0];
-                const sym = theme.symbols[val];
-                const symName = theme.names[val];
                 return {
                   row: r,
                   col: c,
@@ -1472,7 +1936,7 @@ export const APP_HTML = `<!DOCTYPE html>
                   highlightCells: [[r, c]],
                   type: 'naked_single',
                   title: '这个格子很特别！',
-                  desc: '检查这一格的横排、竖排和小院子，其他符号都不能放，唯独只能放【' + sym + ' ' + symName + '】！'
+                  desc: '检查这一格的横排、竖排和小院子，其他数字都不能放，唯独只能放【数字 ' + val + '】！'
                 };
               }
             }
@@ -1484,8 +1948,6 @@ export const APP_HTML = `<!DOCTYPE html>
           for (let c = 0; c < size; c++) {
             if (board[r][c] === 0) {
               const val = solution[r][c];
-              const sym = theme.symbols[val];
-              const symName = theme.names[val];
               return {
                 row: r,
                 col: c,
@@ -1493,7 +1955,7 @@ export const APP_HTML = `<!DOCTYPE html>
                 highlightCells: [[r, c]],
                 type: 'fallback',
                 title: '猫头鹰博士的灵感线索',
-                desc: '试试第 ' + (r + 1) + ' 行第 ' + (c + 1) + ' 列，这里可以放一个【' + sym + ' ' + symName + '】哦！'
+                desc: '试试第 ' + (r + 1) + ' 行第 ' + (c + 1) + ' 列，这里可以放一个【数字 ' + val + '】哦！'
               };
             }
           }
@@ -1573,7 +2035,6 @@ export const APP_HTML = `<!DOCTYPE html>
     class KidsSudokuGame {
       constructor() {
         this.size = 4;
-        this.theme = THEMES.fruits;
         this.board = [];
         this.solution = [];
         this.initial = []; // boolean 2D array
@@ -1589,6 +2050,14 @@ export const APP_HTML = `<!DOCTYPE html>
 
         // Achievements
         this.stats = this.loadStats();
+
+        // History & Parent Analytics
+        this.historyRecords = this.loadHistory();
+        this.currentSession = null;
+        this.isParentUnlocked = false;
+        this.dashboardRange = 'today';
+        this.chartMetric = 'count';
+        this.gateAnswer = null;
 
         // Canvas confetti
         this.confetti = new Confetti(document.getElementById('confetti-canvas'));
@@ -1617,6 +2086,53 @@ export const APP_HTML = `<!DOCTYPE html>
         document.getElementById('trophy-9').textContent = this.stats.wins9;
       }
 
+      loadHistory() {
+        try {
+          const raw = localStorage.getItem('kids_sudoku_history');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) {
+          console.warn('Failed to load history:', e);
+        }
+        return [];
+      }
+
+      saveHistory() {
+        try {
+          if (this.historyRecords.length > 300) {
+            this.historyRecords = this.historyRecords.slice(0, 300);
+          }
+          localStorage.setItem('kids_sudoku_history', JSON.stringify(this.historyRecords));
+        } catch (e) {
+          console.warn('Failed to save history:', e);
+        }
+      }
+
+      getLocalDateString(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      finalizeCurrentSession(completed = false) {
+        if (!this.currentSession) return;
+        const duration = Math.max(1, this.timer);
+        // Only save session if played for at least 5s, completed, or made at least 1 fill attempt
+        if (completed || duration >= 5 || this.currentSession.fillAttempts > 0) {
+          this.currentSession.duration = duration;
+          this.currentSession.completed = completed;
+          if (completed) {
+            this.currentSession.starsEarned = 3;
+          }
+          this.historyRecords.unshift(this.currentSession);
+          this.saveHistory();
+        }
+        this.currentSession = null;
+      }
+
       initUI() {
         this.saveStats();
       }
@@ -1633,22 +2149,6 @@ export const APP_HTML = `<!DOCTYPE html>
           this.size = newSize;
           sound.playPop();
           this.startNewGame();
-        });
-
-        // Theme selector
-        document.getElementById('theme-selector').addEventListener('click', (e) => {
-          const btn = e.target.closest('.seg-btn');
-          if (!btn) return;
-          const themeKey = btn.dataset.theme;
-          if (this.theme.id === themeKey) return;
-          document.querySelectorAll('#theme-selector .seg-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          this.theme = THEMES[themeKey];
-          sound.playPop();
-          this.renderBoard();
-          this.renderKeypad();
-          this.showToast('已切换到 ' + this.theme.name);
-          sound.speak('切换到' + this.theme.name);
         });
 
         // Top buttons
@@ -1674,6 +2174,15 @@ export const APP_HTML = `<!DOCTYPE html>
           sound.playPop();
         });
 
+        document.getElementById('btn-parent-stats').addEventListener('click', () => {
+          sound.playPop();
+          if (this.isParentUnlocked) {
+            this.openParentDashboard();
+          } else {
+            this.openParentGate();
+          }
+        });
+
         document.getElementById('btn-rules').addEventListener('click', () => {
           document.getElementById('rules-modal').classList.add('active');
           sound.playPop();
@@ -1684,22 +2193,25 @@ export const APP_HTML = `<!DOCTYPE html>
           this.startNewGame();
         });
 
-        // Tools
-        document.getElementById('btn-hint').addEventListener('click', () => this.triggerHint());
-        document.getElementById('guide-banner').addEventListener('click', () => this.triggerHint());
+        // Tools (兼容处理隐藏的功能区及4宫格提醒)
+        document.getElementById('btn-hint')?.addEventListener('click', () => this.triggerHint());
+        document.getElementById('guide-banner')?.addEventListener('click', () => this.triggerHint());
 
-        document.getElementById('btn-note').addEventListener('click', () => {
+        document.getElementById('btn-note')?.addEventListener('click', () => {
           this.isNoteMode = !this.isNoteMode;
           const noteBtn = document.getElementById('btn-note');
-          noteBtn.classList.toggle('active-note', this.isNoteMode);
-          noteBtn.querySelector('.btn-text').textContent = this.isNoteMode ? '草稿: 开' : '草稿: 关';
+          if (noteBtn) {
+            noteBtn.classList.toggle('active-note', this.isNoteMode);
+            noteBtn.querySelector('.btn-text').textContent = this.isNoteMode ? '草稿: 开' : '草稿: 关';
+          }
           sound.playPop();
           this.showToast(this.isNoteMode ? '草稿模式已打开 ✏️' : '草稿模式已关闭');
         });
 
-        document.getElementById('btn-erase').addEventListener('click', () => this.eraseSelected());
-        document.getElementById('btn-undo').addEventListener('click', () => this.undo());
-        document.getElementById('btn-check').addEventListener('click', () => this.checkBoardManual());
+        document.getElementById('btn-erase')?.addEventListener('click', () => this.eraseSelected());
+        document.getElementById('btn-erase-main')?.addEventListener('click', () => this.eraseSelected());
+        document.getElementById('btn-undo')?.addEventListener('click', () => this.undo());
+        document.getElementById('btn-check')?.addEventListener('click', () => this.checkBoardManual());
 
         // Modal closures
         document.getElementById('close-hint-modal').addEventListener('click', () => {
@@ -1747,6 +2259,53 @@ export const APP_HTML = `<!DOCTYPE html>
           document.getElementById('rules-modal').classList.remove('active');
         });
 
+        // Parental gate & stats modal closures & actions
+        document.getElementById('close-parent-gate-modal')?.addEventListener('click', () => {
+          document.getElementById('parent-gate-modal').classList.remove('active');
+        });
+
+        document.getElementById('close-parent-stats-modal')?.addEventListener('click', () => {
+          document.getElementById('parent-stats-modal').classList.remove('active');
+        });
+
+        document.getElementById('stats-range-bar')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('.range-btn');
+          if (!btn) return;
+          document.querySelectorAll('#stats-range-bar .range-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          this.dashboardRange = btn.dataset.range;
+          sound.playPop();
+          this.renderParentDashboard();
+        });
+
+        document.getElementById('chart-metric-toggle')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('.metric-btn');
+          if (!btn) return;
+          document.querySelectorAll('#chart-metric-toggle .metric-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          this.chartMetric = btn.dataset.metric;
+          sound.playPop();
+          this.renderParentDashboard();
+        });
+
+        document.getElementById('btn-copy-report')?.addEventListener('click', () => {
+          sound.playPop();
+          this.copyStudyReport();
+        });
+
+        document.getElementById('btn-clear-history')?.addEventListener('click', () => {
+          sound.playPop();
+          this.clearHistoryConfirm();
+        });
+
+        // Window exit listeners to save unfinished session duration
+        window.addEventListener('beforeunload', () => {
+          this.finalizeCurrentSession(false);
+        });
+        window.addEventListener('pagehide', () => {
+          this.finalizeCurrentSession(false);
+        });
+
         // Keyboard shortcuts for desktop
         window.addEventListener('keydown', (e) => {
           const key = e.key;
@@ -1763,7 +2322,9 @@ export const APP_HTML = `<!DOCTYPE html>
           } else if (key === 'Backspace' || key === 'Delete') {
             this.eraseSelected();
           } else if (key === 'h' || key === 'H') {
-            this.triggerHint();
+            if (this.size === 4) {
+              this.triggerHint();
+            }
           }
         });
       }
@@ -1776,7 +2337,35 @@ export const APP_HTML = `<!DOCTYPE html>
         this.startNewGame();
       }
 
+      updateGuideBanner() {
+        const guideBanner = document.getElementById('guide-banner');
+        if (guideBanner) {
+          guideBanner.style.display = this.size === 4 ? 'flex' : 'none';
+        }
+      }
+
       startNewGame() {
+        // Finalize previous ongoing session if any
+        this.finalizeCurrentSession(false);
+
+        // Start tracking new session
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        this.currentSession = {
+          id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          timestamp: Date.now(),
+          date: this.getLocalDateString(now),
+          timeStr: hours + ':' + mins,
+          size: this.size,
+          duration: 0,
+          completed: false,
+          fillAttempts: 0,
+          fillErrors: 0,
+          hintsUsed: 0,
+          starsEarned: 0
+        };
+
         clearInterval(this.timerInterval);
         this.timer = 0;
         this.updateTimerDisplay();
@@ -1784,6 +2373,8 @@ export const APP_HTML = `<!DOCTYPE html>
           this.timer++;
           this.updateTimerDisplay();
         }, 1000);
+
+        this.updateGuideBanner();
 
         const blanks = CONFIGS[this.size].blanks.normal;
         const { puzzle, solution } = SudokuEngine.generatePuzzle(this.size, blanks);
@@ -1798,7 +2389,7 @@ export const APP_HTML = `<!DOCTYPE html>
 
         // Reset owl guide
         document.getElementById('guide-title').textContent = '猫头鹰博士小课堂';
-        document.getElementById('guide-desc').textContent = '每一横排、竖排和彩色四方格里，每个好朋友只能出现一次哦！';
+        document.getElementById('guide-desc').textContent = '每一横排、竖排和彩色四方格里，每个数字只能出现一次哦！';
 
         // Pick the first empty cell to select by default
         for (let r = 0; r < this.size; r++) {
@@ -1881,12 +2472,7 @@ export const APP_HTML = `<!DOCTYPE html>
 
             // Render content
             if (val !== 0) {
-              const sym = this.theme.symbols[val];
-              if (this.theme.id === 'numbers') {
-                cell.innerHTML = '<span class="num-color-' + val + '">' + sym + '</span>';
-              } else {
-                cell.textContent = sym;
-              }
+              cell.innerHTML = '<span class="num-color-' + val + '">' + val + '</span>';
             } else {
               // Notes
               const noteKey = r + ',' + c;
@@ -1897,7 +2483,7 @@ export const APP_HTML = `<!DOCTYPE html>
                   const item = document.createElement('div');
                   item.className = 'note-item';
                   if (this.notes[noteKey].has(n)) {
-                    item.textContent = this.theme.id === 'numbers' ? n : this.theme.symbols[n];
+                    item.textContent = n;
                   }
                   notesGrid.appendChild(item);
                 }
@@ -1905,98 +2491,8 @@ export const APP_HTML = `<!DOCTYPE html>
               }
             }
 
-            // Long Press to Erase and Click to Select
-            let longPressTimer = null;
-            let startX = 0;
-            let startY = 0;
-            let isLongPressTriggered = false;
-
-            const startPress = (clientX, clientY) => {
-              isLongPressTriggered = false;
-              startX = clientX;
-              startY = clientY;
-              clearTimeout(longPressTimer);
-
-              const noteKey = r + ',' + c;
-              const hasContent = (this.board[r][c] !== 0 || (this.notes[noteKey] && this.notes[noteKey].size > 0));
-
-              if (hasContent && !this.initial[r][c]) {
-                cell.classList.add('long-pressing');
-              }
-
-              longPressTimer = setTimeout(() => {
-                cancelPress();
-                isLongPressTriggered = true;
-                if (navigator.vibrate) {
-                  try { navigator.vibrate(60); } catch(e) {}
-                }
-                this.eraseCell(r, c, true);
-              }, 480);
-            };
-
-            const cancelPress = () => {
-              clearTimeout(longPressTimer);
-              cell.classList.remove('long-pressing');
-            };
-
-            // Touch support for tablets / phones
-            cell.addEventListener('touchstart', (e) => {
-              if (e.touches && e.touches.length === 1) {
-                startPress(e.touches[0].clientX, e.touches[0].clientY);
-              }
-            }, { passive: true });
-
-            cell.addEventListener('touchmove', (e) => {
-              if (e.touches && e.touches.length === 1) {
-                const dx = e.touches[0].clientX - startX;
-                const dy = e.touches[0].clientY - startY;
-                if (Math.hypot(dx, dy) > 10) {
-                  cancelPress();
-                }
-              }
-            }, { passive: true });
-
-            cell.addEventListener('touchend', (e) => {
-              cancelPress();
-              if (isLongPressTriggered) {
-                e.preventDefault();
-                e.stopPropagation();
-              }
-            });
-
-            cell.addEventListener('touchcancel', () => {
-              cancelPress();
-            });
-
-            // Mouse support for desktop
-            cell.addEventListener('mousedown', (e) => {
-              if (e.button === 0) {
-                startPress(e.clientX, e.clientY);
-              }
-            });
-
-            cell.addEventListener('mousemove', (e) => {
-              const dx = e.clientX - startX;
-              const dy = e.clientY - startY;
-              if (Math.hypot(dx, dy) > 8) {
-                cancelPress();
-              }
-            });
-
-            cell.addEventListener('mouseup', () => {
-              cancelPress();
-            });
-
-            cell.addEventListener('mouseleave', () => {
-              cancelPress();
-            });
-
-            // Click cell (only if not triggered by long press)
-            cell.addEventListener('click', (e) => {
-              if (isLongPressTriggered) {
-                isLongPressTriggered = false;
-                return;
-              }
+            // Click / tap cell to select
+            cell.addEventListener('click', () => {
               this.selectCell(r, c);
             });
 
@@ -2013,8 +2509,7 @@ export const APP_HTML = `<!DOCTYPE html>
         sound.playPop();
         const val = this.board[r][c];
         if (val !== 0) {
-          const symName = this.theme.names[val];
-          sound.speak(symName);
+          sound.speak(String(val));
         }
         this.renderBoard();
         this.renderKeypad();
@@ -2047,12 +2542,7 @@ export const APP_HTML = `<!DOCTYPE html>
             keyBtn.classList.add('completed');
           }
 
-          const sym = this.theme.symbols[num];
-          if (this.theme.id === 'numbers') {
-            keyBtn.innerHTML = '<span class="num-color-' + num + '">' + sym + '</span>';
-          } else {
-            keyBtn.textContent = sym;
-          }
+          keyBtn.innerHTML = '<span class="num-color-' + num + '">' + num + '</span>';
 
           const badge = document.createElement('span');
           badge.className = 'key-badge';
@@ -2060,7 +2550,10 @@ export const APP_HTML = `<!DOCTYPE html>
           keyBtn.appendChild(badge);
 
           keyBtn.addEventListener('click', () => {
-            if (!this.selectedCell) return;
+            if (!this.selectedCell) {
+              this.showToast('先点一下棋盘上的格子，再选数字哦~');
+              return;
+            }
             const [r, c] = this.selectedCell;
             if (this.initial[r][c]) {
               sound.playConflict();
@@ -2082,6 +2575,16 @@ export const APP_HTML = `<!DOCTYPE html>
       fillNumber(r, c, num) {
         if (this.initial[r][c]) return;
 
+        // Track stats for current session
+        if (this.currentSession) {
+          this.currentSession.fillAttempts++;
+          const isConflict = !SudokuEngine.isValid(this.board, this.size, r, c, num);
+          const isWrongSolution = (num !== this.solution[r][c]);
+          if (isConflict || isWrongSolution) {
+            this.currentSession.fillErrors++;
+          }
+        }
+
         // Save history for undo
         this.history.push({
           type: 'fill',
@@ -2096,14 +2599,13 @@ export const APP_HTML = `<!DOCTYPE html>
         delete this.notes[r + ',' + c];
 
         sound.playFill(num);
-        const symName = this.theme.names[num];
-        sound.speak(symName);
+        sound.speak(String(num));
 
         // Check conflicts immediately for child gentle feedback
         const hasConflict = !SudokuEngine.isValid(this.board, this.size, r, c, num);
         if (hasConflict) {
           sound.playConflict();
-          this.showToast('哎呀，横排或竖排已经有这个好朋友了哦~');
+          this.showToast('哎呀，横排、竖排或小院子里已有数字 ' + num + ' 啦~');
         }
 
         // Clear active hint focus if filled
@@ -2111,11 +2613,30 @@ export const APP_HTML = `<!DOCTYPE html>
           this.activeHint = null;
         }
 
+        // Auto-advance to the next empty cell; stay put on conflict so it can
+        // be overwritten immediately
+        if (!hasConflict) {
+          const next = this.findNextEmptyCell(r, c);
+          if (next) this.selectedCell = next;
+        }
+
         this.renderBoard();
         this.renderKeypad();
 
         // Check if finished
         this.checkVictory();
+      }
+
+      findNextEmptyCell(fromR, fromC) {
+        const total = this.size * this.size;
+        const start = fromR * this.size + fromC + 1;
+        for (let i = 0; i < total; i++) {
+          const idx = (start + i) % total;
+          const r = Math.floor(idx / this.size);
+          const c = idx % this.size;
+          if (this.board[r][c] === 0) return [r, c];
+        }
+        return null;
       }
 
       toggleNote(r, c, num) {
@@ -2136,10 +2657,10 @@ export const APP_HTML = `<!DOCTYPE html>
       eraseSelected() {
         if (!this.selectedCell) return;
         const [r, c] = this.selectedCell;
-        this.eraseCell(r, c, false);
+        this.eraseCell(r, c);
       }
 
-      eraseCell(r, c, isLongPress = false) {
+      eraseCell(r, c) {
         if (this.initial[r][c]) {
           sound.playConflict();
           this.showToast('这是题目给出的格子，不能擦掉哦~');
@@ -2166,10 +2687,6 @@ export const APP_HTML = `<!DOCTYPE html>
           this.selectedCell = [r, c];
           this.renderBoard();
           this.renderKeypad();
-          if (isLongPress) {
-            this.showToast('长按已消除 ✨', '🧹');
-            sound.speak('已清除');
-          }
           return true;
         }
         return false;
@@ -2207,7 +2724,11 @@ export const APP_HTML = `<!DOCTYPE html>
 
         if (errors > 0) {
           sound.playConflict();
-          this.showToast('发现有 ' + errors + ' 个地方可能需要调整哦，试试【提个醒】！');
+          if (this.size === 4) {
+            this.showToast('发现有 ' + errors + ' 个地方可能需要调整哦，试试【提个醒】！');
+          } else {
+            this.showToast('发现有 ' + errors + ' 个地方可能需要调整哦，再仔细观察一下吧~');
+          }
         } else if (empty > 0) {
           sound.playFill(1);
           this.showToast('目前填写的全部正确！继续加油！🌟');
@@ -2217,13 +2738,16 @@ export const APP_HTML = `<!DOCTYPE html>
       }
 
       triggerHint() {
+        if (this.size !== 4) return;
         sound.playHint();
+        if (this.currentSession) {
+          this.currentSession.hintsUsed++;
+        }
         const hint = HintService.findHint(
           this.board,
           this.solution,
           this.initial,
-          this.size,
-          this.theme
+          this.size
         );
 
         if (!hint) {
@@ -2270,6 +2794,9 @@ export const APP_HTML = `<!DOCTYPE html>
         else if (this.size === 9) this.stats.wins9++;
         this.saveStats();
 
+        // Finalize current session as completed victory
+        this.finalizeCurrentSession(true);
+
         const m = Math.floor(this.timer / 60);
         const s = this.timer % 60;
         const timeText = (m > 0 ? m + ' 分 ' : '') + s + ' 秒';
@@ -2294,6 +2821,360 @@ export const APP_HTML = `<!DOCTYPE html>
         this.toastTimer = setTimeout(() => {
           toast.classList.remove('show');
         }, 2200);
+      }
+
+      /* =========================================================
+         PARENT DASHBOARD CONTROLLER & ANALYTICS
+         ========================================================= */
+      openParentGate() {
+        this.initParentGateQuestion();
+        const errEl = document.getElementById('gate-error-hint');
+        if (errEl) errEl.textContent = '';
+        document.getElementById('parent-gate-modal').classList.add('active');
+      }
+
+      initParentGateQuestion() {
+        const ops = ['×', '+'];
+        const op = ops[Math.floor(Math.random() * ops.length)];
+        let num1, num2, correct;
+        if (op === '×') {
+          num1 = Math.floor(Math.random() * 6) + 4; // 4 to 9
+          num2 = Math.floor(Math.random() * 6) + 4; // 4 to 9
+          correct = num1 * num2;
+        } else {
+          num1 = Math.floor(Math.random() * 40) + 15;
+          num2 = Math.floor(Math.random() * 40) + 15;
+          correct = num1 + num2;
+        }
+        this.gateAnswer = correct;
+        const qEl = document.getElementById('gate-question-text');
+        if (qEl) qEl.textContent = num1 + ' ' + op + ' ' + num2 + ' = ?';
+
+        const wrong1 = correct + (Math.random() < 0.5 ? -2 : 2) * (op === '×' ? 1 : 10);
+        let wrong2 = correct + (Math.random() < 0.5 ? -4 : 4);
+        if (wrong2 === correct || wrong2 === wrong1) wrong2 = correct + 6;
+
+        const options = SudokuEngine.shuffle([correct, wrong1, wrong2]);
+        const container = document.getElementById('gate-options-container');
+        if (!container) return;
+        container.innerHTML = '';
+        options.forEach(val => {
+          const btn = document.createElement('button');
+          btn.className = 'gate-opt-btn';
+          btn.textContent = String(val);
+          btn.addEventListener('click', () => {
+            if (val === this.gateAnswer) {
+              this.isParentUnlocked = true;
+              sound.playVictory();
+              document.getElementById('parent-gate-modal').classList.remove('active');
+              this.showToast('验证通过，欢迎进入学情看板 ✨');
+              this.openParentDashboard();
+            } else {
+              sound.playConflict();
+              const errEl = document.getElementById('gate-error-hint');
+              if (errEl) errEl.textContent = '答案不太对哦，换一道再试一次吧~';
+              setTimeout(() => this.initParentGateQuestion(), 600);
+            }
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      openParentDashboard() {
+        document.getElementById('parent-stats-modal').classList.add('active');
+        this.renderParentDashboard();
+      }
+
+      calculateMetrics(range) {
+        const now = new Date();
+        const todayStr = this.getLocalDateString(now);
+
+        let filtered = this.historyRecords || [];
+        if (range === 'today') {
+          filtered = filtered.filter(r => r.date === todayStr);
+        } else if (range === '7days') {
+          const cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6, 0, 0, 0).getTime();
+          filtered = filtered.filter(r => r.timestamp >= cutoff);
+        } else if (range === '30days') {
+          const cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29, 0, 0, 0).getTime();
+          filtered = filtered.filter(r => r.timestamp >= cutoff);
+        }
+
+        const completed = filtered.filter(r => r.completed);
+        const completedCount = completed.length;
+        const wins4 = completed.filter(r => r.size === 4).length;
+        const wins6 = completed.filter(r => r.size === 6).length;
+        const wins9 = completed.filter(r => r.size === 9).length;
+
+        const totalAttempts = filtered.reduce((s, r) => s + (r.fillAttempts || 0), 0);
+        const totalErrors = filtered.reduce((s, r) => s + (r.fillErrors || 0), 0);
+        const accuracy = totalAttempts > 0
+          ? Math.max(0, Math.round(((totalAttempts - totalErrors) / totalAttempts) * 100))
+          : 100;
+
+        const totalDuration = filtered.reduce((s, r) => s + (r.duration || 0), 0);
+        const totalMinutes = Math.round(totalDuration / 60);
+        const avgDuration = completedCount > 0 ? Math.round(totalDuration / completedCount) : 0;
+
+        const noHintCount = completed.filter(r => (r.hintsUsed || 0) === 0).length;
+        const totalHints = filtered.reduce((s, r) => s + (r.hintsUsed || 0), 0);
+        const independenceRate = completedCount > 0
+          ? Math.round((noHintCount / completedCount) * 100)
+          : 100;
+
+        return {
+          range,
+          filtered,
+          completedCount,
+          wins4,
+          wins6,
+          wins9,
+          totalAttempts,
+          totalErrors,
+          accuracy,
+          totalDuration,
+          totalMinutes,
+          avgDuration,
+          noHintCount,
+          totalHints,
+          independenceRate
+        };
+      }
+
+      renderParentDashboard() {
+        const m = this.calculateMetrics(this.dashboardRange);
+
+        // Update KPI card 1: Completed
+        const completedCountEl = document.getElementById('kpi-completed-count');
+        if (completedCountEl) completedCountEl.textContent = m.completedCount;
+        const breakdownEl = document.getElementById('kpi-size-breakdown');
+        if (breakdownEl) breakdownEl.textContent = '4宫: ' + m.wins4 + ' | 6宫: ' + m.wins6 + ' | 9宫: ' + m.wins9;
+
+        // Update KPI card 2: Accuracy
+        const accEl = document.getElementById('kpi-accuracy-rate');
+        if (accEl) accEl.textContent = m.accuracy;
+        const accSubEl = document.getElementById('kpi-accuracy-sub');
+        if (accSubEl) accSubEl.textContent = '有效落子 ' + m.totalAttempts + ' 次 · 纠错 ' + m.totalErrors + ' 次';
+
+        // Update KPI card 3: Time
+        const totalMinsEl = document.getElementById('kpi-total-minutes');
+        if (totalMinsEl) totalMinsEl.textContent = m.totalMinutes;
+        const avgM = Math.floor(m.avgDuration / 60);
+        const avgS = m.avgDuration % 60;
+        const avgDurEl = document.getElementById('kpi-avg-duration');
+        if (avgDurEl) {
+          avgDurEl.textContent = m.completedCount > 0 ? ('平均每题 ' + (avgM > 0 ? avgM + '分' : '') + avgS + '秒') : '暂无通关数据';
+        }
+
+        // Update KPI card 4: Independence
+        const indepEl = document.getElementById('kpi-independence-rate');
+        if (indepEl) indepEl.textContent = m.independenceRate;
+        const hintSubEl = document.getElementById('kpi-hints-sub');
+        if (hintSubEl) hintSubEl.textContent = '自主通关 ' + m.noHintCount + ' 局 · 提示 ' + m.totalHints + ' 次';
+
+        // Render Trend Chart
+        this.renderSVGChart(m.filtered, this.chartMetric, this.dashboardRange);
+
+        // Render Recent Records
+        this.renderRecentList(m.filtered);
+      }
+
+      renderSVGChart(filteredRecords, metric = 'count', range = 'today') {
+        const container = document.getElementById('chart-svg-container');
+        const tipEl = document.getElementById('chart-touch-tip');
+        if (!container || !tipEl) return;
+        tipEl.textContent = '💡 触摸或点击柱子查看当天详细学情';
+
+        const now = new Date();
+        const days = [];
+        const dayLabels = [];
+        const isTime = metric === 'time';
+
+        // 7 columns
+        const numBuckets = 7;
+        for (let i = numBuckets - 1; i >= 0; i--) {
+          const spanDays = range === '30days' ? i * 4 : i;
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - spanDays);
+          const dateStr = this.getLocalDateString(d);
+          const label = (d.getMonth() + 1) + '/' + d.getDate();
+          days.unshift(dateStr);
+          dayLabels.unshift(label);
+        }
+
+        const bucketData = days.map((dateStr, idx) => {
+          const recs = filteredRecords.filter(r => r.date === dateStr);
+          const completedCount = recs.filter(r => r.completed).length;
+          const totalSeconds = recs.reduce((s, r) => s + (r.duration || 0), 0);
+          const minutes = Math.round(totalSeconds / 60);
+          const val = isTime ? minutes : completedCount;
+          return {
+            dateStr: dateStr,
+            label: dayLabels[idx],
+            val: val,
+            count: completedCount,
+            minutes: minutes,
+            recsCount: recs.length
+          };
+        });
+
+        const maxVal = Math.max(...bucketData.map(b => b.val), isTime ? 10 : 3);
+        const yMax = Math.ceil(maxVal * 1.25);
+
+        const width = 360;
+        const height = 135;
+        const padLeft = 32;
+        const padRight = 14;
+        const padTop = 20;
+        const padBottom = 24;
+        const chartW = width - padLeft - padRight;
+        const chartH = height - padTop - padBottom;
+        const yBase = padTop + chartH;
+
+        const colWidth = chartW / numBuckets;
+        const barWidth = Math.min(20, Math.max(12, colWidth * 0.55));
+
+        const barColor = isTime ? '#059669' : '#3B82F6';
+        const barHighlight = isTime ? '#10B981' : '#2563EB';
+
+        let gridLines = '';
+        [0, 0.5, 1].forEach(pct => {
+          const y = yBase - pct * chartH;
+          const labelVal = Math.round(pct * yMax);
+          gridLines += '<line x1="' + padLeft + '" y1="' + y + '" x2="' + (width - padRight) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1" />' +
+            '<text x="' + (padLeft - 4) + '" y="' + (y + 3) + '" text-anchor="end" font-size="9" fill="#94A3B8" font-weight="600">' + labelVal + (isTime && pct === 1 ? 'm' : '') + '</text>';
+        });
+
+        let barsSvg = '';
+        bucketData.forEach((b, idx) => {
+          const cx = padLeft + idx * colWidth + colWidth / 2;
+          const barH = (b.val / yMax) * chartH;
+          const barY = yBase - barH;
+          const barX = cx - barWidth / 2;
+          const isToday = idx === numBuckets - 1;
+          const fillColor = isToday ? barHighlight : barColor;
+
+          if (b.val > 0) {
+            barsSvg += '<rect x="' + barX + '" y="' + barY + '" width="' + barWidth + '" height="' + barH + '" rx="4" fill="' + fillColor + '" opacity="0.9">' +
+              '<title>' + b.label + ': ' + b.count + '题 · ' + b.minutes + '分钟</title></rect>' +
+              '<text x="' + cx + '" y="' + (barY - 3) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#1E293B">' + b.val + '</text>';
+          } else {
+            barsSvg += '<circle cx="' + cx + '" cy="' + (yBase - 2) + '" r="2" fill="#CBD5E1" />';
+          }
+
+          barsSvg += '<text x="' + cx + '" y="' + (yBase + 15) + '" text-anchor="middle" font-size="9" font-weight="' + (isToday ? '800' : '600') + '" fill="' + (isToday ? '#2563EB' : '#64748B') + '">' + (isToday ? '今天' : b.label) + '</text>';
+
+          barsSvg += '<rect class="chart-hit-col" data-idx="' + idx + '" x="' + (padLeft + idx * colWidth) + '" y="' + padTop + '" width="' + colWidth + '" height="' + (chartH + padBottom) + '" fill="transparent" style="cursor: pointer;" />';
+        });
+
+        container.innerHTML = '<svg viewBox="0 0 ' + width + ' ' + height + '" style="width: 100%; height: auto; max-height: 140px; overflow: visible;">' +
+          gridLines + barsSvg + '</svg>';
+
+        container.querySelectorAll('.chart-hit-col').forEach(hit => {
+          hit.addEventListener('click', () => {
+            const idx = parseInt(hit.dataset.idx, 10);
+            const b = bucketData[idx];
+            tipEl.innerHTML = '📅 <b>' + b.dateStr + '</b>: 完成 <b>' + b.count + '</b> 题 · 专注 <b>' + b.minutes + '</b> 分钟 (共计 ' + b.recsCount + ' 局)';
+            sound.playPop();
+          });
+        });
+      }
+
+      renderRecentList(filteredRecords) {
+        const listEl = document.getElementById('recent-records-list');
+        const countEl = document.getElementById('recent-records-count');
+        if (!listEl) return;
+
+        const recs = filteredRecords.slice(0, 10);
+        if (countEl) countEl.textContent = '最新 ' + recs.length + ' 条';
+
+        if (recs.length === 0) {
+          listEl.innerHTML = '<div class="empty-records-box">✨ 该周期内暂无练习记录，去开启一盘数独吧！</div>';
+          return;
+        }
+
+        let html = '';
+        recs.forEach(r => {
+          const m = Math.floor((r.duration || 0) / 60);
+          const s = (r.duration || 0) % 60;
+          const durStr = (m > 0 ? m + '分' : '') + s + '秒';
+          const sizeClass = 'tag-size-' + r.size;
+          const isDone = r.completed;
+
+          html += '<div class="record-item">' +
+            '<div class="record-left">' +
+              '<span class="record-size-tag ' + sizeClass + '">' + r.size + '宫格</span>' +
+              '<div class="record-details">' +
+                '<span class="record-time-meta">' + r.date + ' ' + (r.timeStr || '') + '</span>' +
+                '<span class="record-stat-meta">耗时 ' + durStr + ' · 错填 ' + (r.fillErrors || 0) + '次 · 提示 ' + (r.hintsUsed || 0) + '次</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="record-right">' +
+              '<span class="record-status-tag ' + (isDone ? 'status-completed' : 'status-incomplete') + '">' +
+                (isDone ? '⭐ 通关' : '中途离开') +
+              '</span>' +
+            '</div>' +
+          '</div>';
+        });
+        listEl.innerHTML = html;
+      }
+
+      copyStudyReport() {
+        const m = this.calculateMetrics(this.dashboardRange);
+        const rangeTextMap = { today: '今日', '7days': '近7天', '30days': '近30天', all: '全部历史' };
+        const rangeText = rangeTextMap[this.dashboardRange] || '今日';
+        const now = new Date();
+        const dateStr = this.getLocalDateString(now);
+
+        const avgM = Math.floor(m.avgDuration / 60);
+        const avgS = m.avgDuration % 60;
+        const avgText = m.completedCount > 0 ? (' (平均每题 ' + (avgM > 0 ? avgM + '分' : '') + avgS + '秒)') : '';
+
+        const report = [
+          '【🧩 童趣数独乐园 · 宝贝学情简报】',
+          '📅 统计周期: ' + dateStr + ' (' + rangeText + ')',
+          '----------------------------',
+          '🏆 完成题目: ' + m.completedCount + ' 道 (4宫格: ' + m.wins4 + ' | 6宫格: ' + m.wins6 + ' | 9宫格: ' + m.wins9 + ')',
+          '🎯 填数准确率: ' + m.accuracy + '% (有效落子 ' + m.totalAttempts + ' 次，纠错 ' + m.totalErrors + ' 次)',
+          '⏱️ 专注练习: ' + m.totalMinutes + ' 分钟' + avgText,
+          '🦉 独立思考指数: ' + m.independenceRate + '% (零提示自主通关 ' + m.noHintCount + ' 题)',
+          '----------------------------',
+          '🌟 宝贝在数独中专注探索，思维逻辑正在飞速进阶！'
+        ].join(String.fromCharCode(10));
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(report).then(() => {
+            this.showToast('学情简报已复制到剪贴板 📋');
+          }).catch(() => {
+            this.fallbackCopyText(report);
+          });
+        } else {
+          this.fallbackCopyText(report);
+        }
+      }
+
+      fallbackCopyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          this.showToast('学情简报已复制 📋');
+        } catch (e) {
+          this.showToast('复制失败，请截图分享');
+        }
+        document.body.removeChild(ta);
+      }
+
+      clearHistoryConfirm() {
+        if (confirm('确定要清空所有练习明细记录吗？（星星勋章仍将保留）')) {
+          this.historyRecords = [];
+          this.saveHistory();
+          this.renderParentDashboard();
+          this.showToast('练习历史已清空 🗑️');
+        }
       }
     }
 

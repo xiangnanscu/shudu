@@ -16,9 +16,10 @@ export class HintEngine {
     solution: number[][],
     initialBoard: boolean[][], // true if given by puzzle initially
     size: GridSize,
-    themeNames: Record<number, string> // e.g. 1 -> "苹果"
+    themeNames?: Record<number, string>
   ): HintResult | null {
     const { boxRows, boxCols } = CONFIGS[size];
+    const getName = (num: number) => themeNames?.[num] || `数字 ${num}`;
 
     // 1. Check if there is an error in user input
     for (let r = 0; r < size; r++) {
@@ -49,7 +50,7 @@ export class HintEngine {
           }
 
           if (hasConflict || val !== solution[r][c]) {
-            const name = themeNames[val] || `${val}`;
+            const name = getName(val);
             return {
               row: r,
               col: c,
@@ -57,7 +58,7 @@ export class HintEngine {
               type: "conflict",
               highlightCells: [[r, c]],
               message: `小提示：第 ${r + 1} 行第 ${c + 1} 列的【${name}】好像放错位置了哦！`,
-              detail: `可以点击橡皮擦擦掉它，换个位置再试试看~`,
+              detail: `点一下这个格子，再按【🧹 擦掉】清掉它，换个数字再试试看~`,
             };
           }
         }
@@ -73,7 +74,7 @@ export class HintEngine {
       if (blanks.length === 1) {
         const c = blanks[0];
         const val = solution[r][c];
-        const name = themeNames[val] || `${val}`;
+        const name = getName(val);
         const rowCells: [number, number][] = Array.from({ length: size }, (_, colIdx) => [r, colIdx]);
         return {
           row: r,
@@ -96,7 +97,7 @@ export class HintEngine {
       if (blanks.length === 1) {
         const r = blanks[0];
         const val = solution[r][c];
-        const name = themeNames[val] || `${val}`;
+        const name = getName(val);
         const colCells: [number, number][] = Array.from({ length: size }, (_, rowIdx) => [rowIdx, c]);
         return {
           row: r,
@@ -135,7 +136,7 @@ export class HintEngine {
       if (blanks.length === 1) {
         const [r, c] = blanks[0];
         const val = solution[r][c];
-        const name = themeNames[val] || `${val}`;
+        const name = getName(val);
         return {
           row: r,
           col: c,
@@ -160,7 +161,7 @@ export class HintEngine {
           }
           if (candidates.length === 1) {
             const val = candidates[0];
-            const name = themeNames[val] || `${val}`;
+            const name = getName(val);
             return {
               row: r,
               col: c,
@@ -180,7 +181,7 @@ export class HintEngine {
       for (let c = 0; c < size; c++) {
         if (currentBoard[r][c] === 0) {
           const val = solution[r][c];
-          const name = themeNames[val] || `${val}`;
+          const name = getName(val);
           return {
             row: r,
             col: c,
