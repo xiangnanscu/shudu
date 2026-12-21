@@ -1,5 +1,6 @@
 {
   "name": "shudu",
+  "license": "SEE LICENSE IN LICENSE",
   "version": "1.0.0",
   "description": "Kids Sudoku SPA on Cloudflare Workers",
   "main": "src/index.ts",
